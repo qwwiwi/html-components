@@ -1,0 +1,54 @@
+<!--
+  component: carousel-list-3
+  category: carousel
+  title_ru: Карусель – три пункта списком
+  use_for: Страница, которая укладывает два-три связанных пункта под одной мыслью: номер, заголовок пункта и одна строка пояснения.
+  data_slots: data-theme, section, page, phrase, items (2 или 3: n, t, d), note
+  source: собственная разметка этой библиотеки (не из 21st.dev)
+  license: MIT, см. LICENSE
+  class prefix: hc-carousel-list-3 (unique; do not rename)
+  how to use: страница карусели 1080x1440 (3:4). PNG собирает carousel/generate.mjs из content.json; вручную – скопируйте файл, замените элементы с data-slot; все размеры заданы в пикселях холста через --u и масштабируются по ширине блока.
+-->
+<style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-list-3-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-list-3-root,.hc-carousel-list-3-root *{box-sizing:border-box}
+.hc-carousel-list-3-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-list-3-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-list-3{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-list-3[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-list-3 .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-list-3 .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-list-3 .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-list-3 .bd>*{flex:none}
+.hc-carousel-list-3 [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-list-3 .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-list-3 .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-list-3 .note p+p{margin-top:calc(var(--u)*24)}
+.hc-carousel-list-3 .items{list-style:none;margin-top:calc(var(--u)*48)}
+.hc-carousel-list-3 .item{display:grid;grid-template-columns:calc(var(--u)*128) minmax(0,1fr);gap:calc(var(--u)*24);padding:calc(var(--u)*36) 0;border-top:calc(var(--u)*3) solid var(--line);align-items:start}
+.hc-carousel-list-3 .n{justify-self:start;font-weight:900;font-size:calc(var(--u)*68);line-height:1;letter-spacing:-.04em;color:var(--accent)}
+.hc-carousel-list-3[data-theme="light"] .n{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 96%,transparent 96%);padding:0 calc(var(--u)*8);margin-left:calc(var(--u)*-8)}
+.hc-carousel-list-3 .t{font-weight:800;font-size:calc(var(--u)*52);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+.hc-carousel-list-3 .d{font-weight:400;font-size:calc(var(--u)*42);line-height:1.32;color:var(--soft);margin-top:calc(var(--u)*12);text-wrap:pretty}
+</style>
+<div class="hc-carousel-list-3-root">
+<div class="hc-carousel-list-3" data-theme="light">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:88">Три шага запуска</h2>
+<ol class="items" data-slot="items">
+<li class="item"><span class="n">1</span><div><p class="t">Собрать заявки</p><p class="d">Все каналы в одну таблицу.</p></div></li>
+<li class="item"><span class="n">2</span><div><p class="t">Назначить ответственных</p><p class="d">У каждой заявки один человек.</p></div></li>
+<li class="item"><span class="n">3</span><div><p class="t">Проверять по пятницам</p><p class="d">Короткий разбор того, что зависло.</p></div></li>
+</ol>
+<div class="note" data-slot="note" hidden></div>
+</div>
+</div>
+</div>

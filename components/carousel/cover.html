@@ -1,0 +1,59 @@
+<!--
+  component: carousel-cover
+  category: carousel
+  title_ru: Карусель – обложка: фото, крупное число и тема
+  use_for: Первая страница карусели 3:4 для Telegram: фото автора с тёмным затемнением, огромная цифра и тема альбома. Текст стоит внизу и не должен закрывать лицо.
+  data_slots: section (раздел), page (номер страницы), value и unit (число) или phrase, caption, accent, img в data-photo
+  source: собственная разметка этой библиотеки (не из 21st.dev)
+  license: MIT, см. LICENSE
+  class prefix: hc-carousel-cover (unique; do not rename)
+  how to use: страница карусели 1080x1440 (3:4). PNG собирает carousel/generate.mjs из content.json; вручную – скопируйте файл, замените элементы с data-slot; все размеры заданы в пикселях холста через --u и масштабируются по ширине блока.
+-->
+<style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-cover-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-cover-root,.hc-carousel-cover-root *{box-sizing:border-box}
+.hc-carousel-cover-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-cover-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-cover{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-cover[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-cover .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-cover .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-cover .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-cover .bd>*{flex:none}
+.hc-carousel-cover [hidden]{display:none!important}
+/* huge number: --num is the size in canvas px (180-260), the generator lowers it for long values */
+.hc-carousel-cover .num{display:flex;align-items:baseline;align-self:flex-start;gap:calc(var(--u)*20);white-space:nowrap;
+font-weight:900;font-size:calc(var(--u)*var(--num,260));line-height:.92;letter-spacing:-.05em;color:var(--accent)}
+.hc-carousel-cover .num .unit{font-size:.42em;letter-spacing:-.02em;font-weight:800}
+/* light page: dark digits on a lime marker */
+.hc-carousel-cover[data-theme="light"] .num{background:linear-gradient(transparent 66%,var(--lime) 66%,var(--lime) 94%,transparent 94%);padding:0 calc(var(--u)*12);margin-left:calc(var(--u)*-12)}
+/* short phrase instead of a number */
+.hc-carousel-cover .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-cover .cap{font-weight:800;font-size:calc(var(--u)*64);line-height:1.12;letter-spacing:-.015em;margin-top:calc(var(--u)*32);text-wrap:balance}
+.hc-carousel-cover .acc{font-weight:700;font-size:calc(var(--u)*52);line-height:1.24;letter-spacing:-.012em;margin-top:calc(var(--u)*40);color:var(--accent);text-wrap:balance}
+.hc-carousel-cover[data-theme="light"] .acc span{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*6)}
+/* full-bleed photo: put <img> inside [data-photo]; without a photo the dark abstract fill stays */
+.hc-carousel-cover .photo{position:absolute;inset:0;z-index:0;overflow:hidden;
+background:radial-gradient(120% 70% at 70% 20%,#4A4B36 0%,#26271C 45%,#15150F 100%)}
+.hc-carousel-cover .photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hc-carousel-cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,21,15,.92) 0%,rgba(21,21,15,.70) 9%,rgba(21,21,15,0) 20%,rgba(21,21,15,0) 38%,rgba(21,21,15,.72) 50%,rgba(21,21,15,.93) 60%,rgba(21,21,15,.97) 100%)}
+.hc-carousel-cover .bd{justify-content:flex-end;padding-bottom:0}
+</style>
+<div class="hc-carousel-cover-root">
+<div class="hc-carousel-cover" data-theme="dark">
+<div class="photo" data-photo></div><div class="shade"></div>
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<div class="num" data-slot="num" data-fit="num"><span data-slot="value">7</span><span class="unit" data-slot="unit"></span></div>
+<div class="phrase" data-slot="phrase" data-fit="phrase" hidden></div>
+<h2 class="cap" data-slot="caption">правил работы отдела продаж Компании&nbsp;А</h2>
+<p class="acc" data-slot="accent"><span>демо-данные для примера</span></p>
+</div>
+</div>
+</div>
