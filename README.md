@@ -2,7 +2,7 @@
 
 [Telegram widget packs](telegram/README.md) – HTML-виджеты и текстовые подписи для ботов.
 
-Библиотека из 60 готовых HTML-компонентов для страниц, отчётов, презентаций и слайдов. Страница или слайд собираются копированием готовых блоков, а не пишутся с нуля: это дешевле по токенам и выглядит одинаково везде.
+Библиотека из 67 готовых HTML-компонентов для страниц, отчётов, презентаций и слайдов. Страница или слайд собираются копированием готовых блоков, а не пишутся с нуля: это дешевле по токенам и выглядит одинаково везде.
 
 Каждый компонент – один файл: комментарий-шапка, один `<style>` с уникальным префиксом классов `hc-<категория>-<имя>`, разметка. Два компонента на одной странице не конфликтуют. Данные внутри – демонстрационные.
 
@@ -30,7 +30,7 @@
 
 | Файл | Что это |
 |---|---|
-| `components/` | 60 компонентов по категориям |
+| `components/` | 67 компонентов по категориям |
 | `index.html` | галерея всех компонентов, один самодостаточный файл |
 | `CATALOG.json` | машинный каталог: id, категория, файл, название, где использовать, слоты данных, источник, лицензия |
 | `tokens.css`, `fonts/` | общие токены и шрифты (woff2 + `fonts.css`) |
@@ -40,6 +40,38 @@
 | `scripts/check.sh` | проверки репозитория, печатает `OK` |
 
 После правки или добавления компонента: `python3 scripts/build.py && scripts/check.sh`.
+
+## Карусели для постов
+
+Альбом из страниц 1080x1440 (3:4), который читается на телефоне по одной картинке: одна идея на странице, крупное число, под альбомом простой текст. Макеты – `components/carousel/`, готовый пример – `carousel/examples/cherny/`. Вместо фото автора в примере заглушки: библиотека открытая, свои кадры кладите в свою папку.
+
+Отправить страницы одним постом: метод Telegram Bot API `sendMediaGroup`, от 2 до 10 картинок, подпись до 1 024 знаков ставится на первую.
+
+Нужны Node 22+ и установленный глобально Playwright с Chromium (ищется в `/opt/homebrew/lib/node_modules`; другой путь – переменная `PLAYWRIGHT_DIR`). Зависимости в репозиторий не добавляются.
+
+### Как агенту сделать карусель из поста: 3 шага
+
+1. **Разложить пост на страницы.** До 10 штук (предел альбома Telegram): обложка `cover`, дальше по одной идее на страницу, в конце `closing`. Числа и факты – только из текста поста; нет числа – вместо него короткая фраза (`phrase`). Светлые и тёмные страницы чередуются (`theme`).
+2. **Заполнить `content.json`.** Скопировать `carousel/examples/cherny/content.json` в новую папку и заменить тексты. Фото положить рядом: `"photo": {"src": "photos/cover.jpg", "focus": [0.5, 0.5], "zoom": 1, "face": [0.4, 0.11, 0.7, 0.4]}`. `focus` – точка кадра, которая должна оказаться в центре, `face` – прямоугольник лица в долях кадра (лево, верх, право, низ): генератор не даст тексту на него наехать. Лицо не ретушируется и не вырезается. Короткий текст под альбом – в `post.txt`, до 900 знаков, без пересказа страниц слово в слово.
+3. **Собрать и посмотреть.** `node carousel/generate.mjs <папка>/content.json` пишет `01.png` … `NN.png` и `contact.png` рядом с файлом (другое место – `--out <каталог>`). Если что-то не помещается, генератор называет страницу и ничего не записывает: сократите текст. Перед отдачей открыть каждую картинку и проверить переносы.
+
+### Типы страниц и пределы (знаков)
+
+У каждой страницы есть `section` (до 24 знаков); номер «03 / 10» ставится сам. `note` – массив из одной-двух строк, предел общий.
+
+| type | Поля и пределы |
+|---|---|
+| `cover` | `value` 10 + `unit` 4 или `phrase` 40; `caption` 70; `accent` 50; `photo` |
+| `number` | `value` 10 + `unit` 4 или `phrase` 40; `caption` 80; `accent` 50; `note` 150; `theme` |
+| `number-photo` | `value` 10 + `unit` 4 или `phrase` 40; `caption` 70; `accent` 50; `note` 130; `photo` |
+| `screenshot-card` | `phrase` 40; `card`: `title` 24, `text` 110 или `image`, `chips` – до 3 по 18; `note` 110; `theme` |
+| `polaroids` | `phrase` 40; `polaroids` – две: `text` 110 или `image`, `label` 14; `note` 80; `theme` |
+| `list-3` | `phrase` 40; `items` – 2 или 3: `n` 3, `title` 36, `text` 70; `note` 90; `theme` |
+| `closing` | `phrase` 60; `note` 90; `signName` 20; `signChannel` 30; `photo` |
+
+Картинка в `card.image` показывается целиком; картинки в полароидах и `photo` обрезаются под рамку. `photo.zoom` – от 1 до 4. Неизвестные поля – ошибка. Картинки не называйте как результат (`01.png`, `contact.png`): генератор откажется их перезаписывать и никакие файлы не удаляет.
+
+Пределы – верхняя граница по одному полю: если заполнить все поля под завязку, страница не поместится по высоте, и генератор это скажет. Длинное число уменьшается само (обычно 180–260 px); если пришлось уйти ниже 180, будет предупреждение. Весь текст на холсте не меньше 40 px, поля 80 px.
 
 ## Компоненты по категориям
 
@@ -121,8 +153,18 @@
 - `components/landing/feature-list.html` – Список услуг – выбор слева, детали справа. Секция «Что можно продавать» на лендинге или слайд со списком ниш: пять ниш, у каждой – результат и единица цены. Переключение чистым CSS (radio), без JS.
 - `components/landing/hero-dark.html` – Hero – тёмный, сильный тезис. Открывающий слайд презентации и первый экран страницы-тизера: сильный тезис на тёмном фоне, два действия.
 - `components/landing/hero-light.html` – Hero – светлый, с цифрами каталога. Первый экран лендинга сообщества и обложка страницы записи: заголовок, одна кнопка, четыре цифры каталога под ним.
+
+### Карусели для постов (7)
+
+- `components/carousel/closing.html` – Карусель – финальная страница с вопросом и подписью. Последняя страница альбома: фото автора с затемнением, один вопрос читателю, короткая строка и подпись канала. Без продающих призывов.
+- `components/carousel/cover.html` – Карусель – обложка: фото, крупное число и тема. Первая страница карусели 3:4 для Telegram: фото автора с тёмным затемнением, огромная цифра и тема альбома. Текст стоит внизу и не должен закрывать лицо.
+- `components/carousel/list-3.html` – Карусель – три пункта списком. Страница, которая укладывает два-три связанных пункта под одной мыслью: номер, заголовок пункта и одна строка пояснения.
+- `components/carousel/number-photo.html` – Карусель – крупная цифра на фото. То же, что страница с цифрой, но на фото во всю страницу с тёмным затемнением: чередуйте с цветными страницами, чтобы альбом листался с ритмом.
+- `components/carousel/number.html` – Карусель – страница с одной крупной цифрой. Одна идея на странице: огромное число (или короткая фраза вместо числа), подпись, акцентная строка и одно-два живых предложения курсивом. Тёмный или светлый фон через data-theme.
+- `components/carousel/polaroids.html` – Карусель – два наклонённых полароида. Сравнение двух вещей на одной странице: было и стало, плохо и хорошо. Внутри рамок – короткие тексты или две картинки.
+- `components/carousel/screenshot-card.html` – Карусель – фраза и карточка-скриншот. Страница, где идею надо показать предметом: заголовок-фраза и светлая карточка с окном – картинка-скриншот или набранный текст с метками.
 <!-- LIST:END -->
 
 ## English (short)
 
-A library of 60 copy-paste HTML components (KPI, charts, tables, diagrams, slides, landing sections) for pages, reports and slide decks. Each component is a single self-contained file: a header comment, one `<style>` scoped by a unique `hc-` class prefix, and the markup, so several components can live on one page. Open `index.html` to browse, pick a file from `components/`, copy it into your page and replace the demo data. `CATALOG.json` is the machine-readable index; `AGENTS.md` tells AI agents how to use and extend the library. Design rules: one idea per block, the lime accent only as a marker, no emoji. Code is MIT; layouts are inspired by components on 21st.dev (see `LICENSE`).
+A library of 67 copy-paste HTML components (KPI, charts, tables, diagrams, slides, landing sections, carousel pages) for pages, reports and slide decks. Each component is a single self-contained file: a header comment, one `<style>` scoped by a unique `hc-` class prefix, and the markup, so several components can live on one page. Open `index.html` to browse, pick a file from `components/`, copy it into your page and replace the demo data. `CATALOG.json` is the machine-readable index; `AGENTS.md` tells AI agents how to use and extend the library. Design rules: one idea per block, the lime accent only as a marker, no emoji. Code is MIT; layouts outside the `carousel` category are inspired by components on 21st.dev (see `LICENSE`).

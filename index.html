@@ -103,10 +103,10 @@ body {
 </style>
 </head><body>
 <header class="g-top">
-<span class="eyebrow mono" style="font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">html-components · 60 компонентов</span>
+<span class="eyebrow mono" style="font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">html-components · 67 компонентов</span>
 <h1>Выбери компонент – скопируй файл – замени данные</h1>
 <p>Каждый компонент – самодостаточный фрагмент HTML со стилями под уникальным префиксом hc-. Копируйте файл из components/ целиком и меняйте только данные. Машинный каталог – CATALOG.json.</p>
-<nav class="g-nav" aria-label="Категории"><a href="#cat-kpi">KPI и метрики<b>6</b></a><a href="#cat-data">Графики и данные<b>20</b></a><a href="#cat-table">Таблицы<b>5</b></a><a href="#cat-diagram">Схемы и процессы<b>7</b></a><a href="#cat-slide">Слайды и блоки<b>14</b></a><a href="#cat-landing">Секции лендинга<b>8</b></a></nav>
+<nav class="g-nav" aria-label="Категории"><a href="#cat-kpi">KPI и метрики<b>6</b></a><a href="#cat-data">Графики и данные<b>20</b></a><a href="#cat-table">Таблицы<b>5</b></a><a href="#cat-diagram">Схемы и процессы<b>7</b></a><a href="#cat-slide">Слайды и блоки<b>14</b></a><a href="#cat-landing">Секции лендинга<b>8</b></a><a href="#cat-carousel">Карусели для постов<b>7</b></a></nav>
 </header>
 <section class="g-sec" id="cat-kpi"><h2>KPI и метрики</h2><p>Крупные цифры, соотношения, кольца и сводные полосы.</p><div class="g-list"><article class="g-item" id="kpi-big-delta"><div class="g-head"><span class="id">kpi-big-delta</span><span class="nm">KPI – большое число с дельтой и прогресс-баром</span></div><p class="g-use">Слайд или отчёт: главная цифра рынка за период и доля выделенной группы в ней.</p><p class="g-meta">Файл: <code>components/kpi/big-delta.html</code><button type="button" data-copy="components/kpi/big-delta.html">копировать путь</button><br>Заменить: надзаголовок, метка, главное число, подпись, дельта, подписи и ширина прогресс-бара, сноска-источник<br>Источник: 21st.dev #44850 «Delta Number Ticker», автор dhxwhy</p><div class="g-demo"><style>
 /* tokens + base, scoped to this component only */
@@ -3117,6 +3117,331 @@ background-image:radial-gradient(rgba(250,248,242,.10) 1.2px,transparent 1.4px);
 <div role="listitem"><span class="eyebrow">из США</span><span class="num"><mark>98</mark></span></div>
 <div role="listitem" class="zero"><span class="eyebrow">из вашего региона</span><span class="num">0</span></div>
 </div></div>
+</div>
+</div></article></div></section><section class="g-sec" id="cat-carousel"><h2>Карусели для постов</h2><p>Страницы 1080x1440 (3:4) для альбома в Telegram: обложка, крупная цифра, фото, карточка, полароиды, список, финал.</p><div class="g-list"><article class="g-item" id="carousel-closing"><div class="g-head"><span class="id">carousel-closing</span><span class="nm">Карусель – финальная страница с вопросом и подписью</span></div><p class="g-use">Последняя страница альбома: фото автора с затемнением, один вопрос читателю, короткая строка и подпись канала. Без продающих призывов.</p><p class="g-meta">Файл: <code>components/carousel/closing.html</code><button type="button" data-copy="components/carousel/closing.html">копировать путь</button><br>Заменить: section, page, phrase (вопрос), note, sign-name, sign-channel, img в data-photo<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-closing-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-closing-root,.hc-carousel-closing-root *{box-sizing:border-box}
+.hc-carousel-closing-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-closing-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-closing{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-closing[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-closing .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-closing .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-closing .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-closing .bd>*{flex:none}
+.hc-carousel-closing [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-closing .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-closing .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-closing .note p+p{margin-top:calc(var(--u)*24)}
+.hc-carousel-closing .sign{margin-top:calc(var(--u)*52);padding-top:calc(var(--u)*32);border-top:calc(var(--u)*3) solid var(--line);font:600 calc(var(--u)*40)/1.35 var(--mono);color:var(--muted)}
+.hc-carousel-closing .sign b{display:block;color:var(--lime);font-weight:700}
+/* full-bleed photo: put <img> inside [data-photo]; without a photo the dark abstract fill stays */
+.hc-carousel-closing .photo{position:absolute;inset:0;z-index:0;overflow:hidden;
+background:radial-gradient(120% 70% at 70% 20%,#4A4B36 0%,#26271C 45%,#15150F 100%)}
+.hc-carousel-closing .photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hc-carousel-closing .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,21,15,.92) 0%,rgba(21,21,15,.70) 9%,rgba(21,21,15,0) 20%,rgba(21,21,15,0) 38%,rgba(21,21,15,.72) 50%,rgba(21,21,15,.93) 60%,rgba(21,21,15,.97) 100%)}
+.hc-carousel-closing .bd{justify-content:flex-end;padding-bottom:0}
+</style>
+<div class="hc-carousel-closing-root">
+<div class="hc-carousel-closing" data-theme="dark">
+<div class="photo" data-photo></div><div class="shade"></div>
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:92">Что вы поменяете первым?</h2>
+<div class="note" data-slot="note"><p>Напишите в комментариях.</p></div>
+<p class="sign" data-slot="sign"><b data-slot="sign-name">Имя Фамилия</b><span data-slot="sign-channel">Канал Компании А</span></p>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-cover"><div class="g-head"><span class="id">carousel-cover</span><span class="nm">Карусель – обложка: фото, крупное число и тема</span></div><p class="g-use">Первая страница карусели 3:4 для Telegram: фото автора с тёмным затемнением, огромная цифра и тема альбома. Текст стоит внизу и не должен закрывать лицо.</p><p class="g-meta">Файл: <code>components/carousel/cover.html</code><button type="button" data-copy="components/carousel/cover.html">копировать путь</button><br>Заменить: section (раздел), page (номер страницы), value и unit (число) или phrase, caption, accent, img в data-photo<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-cover-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-cover-root,.hc-carousel-cover-root *{box-sizing:border-box}
+.hc-carousel-cover-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-cover-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-cover{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-cover[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-cover .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-cover .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-cover .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-cover .bd>*{flex:none}
+.hc-carousel-cover [hidden]{display:none!important}
+/* huge number: --num is the size in canvas px (180-260), the generator lowers it for long values */
+.hc-carousel-cover .num{display:flex;align-items:baseline;align-self:flex-start;gap:calc(var(--u)*20);white-space:nowrap;
+font-weight:900;font-size:calc(var(--u)*var(--num,260));line-height:.92;letter-spacing:-.05em;color:var(--accent)}
+.hc-carousel-cover .num .unit{font-size:.42em;letter-spacing:-.02em;font-weight:800}
+/* light page: dark digits on a lime marker */
+.hc-carousel-cover[data-theme="light"] .num{background:linear-gradient(transparent 66%,var(--lime) 66%,var(--lime) 94%,transparent 94%);padding:0 calc(var(--u)*12);margin-left:calc(var(--u)*-12)}
+/* short phrase instead of a number */
+.hc-carousel-cover .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-cover .cap{font-weight:800;font-size:calc(var(--u)*64);line-height:1.12;letter-spacing:-.015em;margin-top:calc(var(--u)*32);text-wrap:balance}
+.hc-carousel-cover .acc{font-weight:700;font-size:calc(var(--u)*52);line-height:1.24;letter-spacing:-.012em;margin-top:calc(var(--u)*40);color:var(--accent);text-wrap:balance}
+.hc-carousel-cover[data-theme="light"] .acc span{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*6)}
+/* full-bleed photo: put <img> inside [data-photo]; without a photo the dark abstract fill stays */
+.hc-carousel-cover .photo{position:absolute;inset:0;z-index:0;overflow:hidden;
+background:radial-gradient(120% 70% at 70% 20%,#4A4B36 0%,#26271C 45%,#15150F 100%)}
+.hc-carousel-cover .photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hc-carousel-cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,21,15,.92) 0%,rgba(21,21,15,.70) 9%,rgba(21,21,15,0) 20%,rgba(21,21,15,0) 38%,rgba(21,21,15,.72) 50%,rgba(21,21,15,.93) 60%,rgba(21,21,15,.97) 100%)}
+.hc-carousel-cover .bd{justify-content:flex-end;padding-bottom:0}
+</style>
+<div class="hc-carousel-cover-root">
+<div class="hc-carousel-cover" data-theme="dark">
+<div class="photo" data-photo></div><div class="shade"></div>
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<div class="num" data-slot="num" data-fit="num"><span data-slot="value">7</span><span class="unit" data-slot="unit"></span></div>
+<div class="phrase" data-slot="phrase" data-fit="phrase" hidden></div>
+<h2 class="cap" data-slot="caption">правил работы отдела продаж Компании&nbsp;А</h2>
+<p class="acc" data-slot="accent"><span>демо-данные для примера</span></p>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-list-3"><div class="g-head"><span class="id">carousel-list-3</span><span class="nm">Карусель – три пункта списком</span></div><p class="g-use">Страница, которая укладывает два-три связанных пункта под одной мыслью: номер, заголовок пункта и одна строка пояснения.</p><p class="g-meta">Файл: <code>components/carousel/list-3.html</code><button type="button" data-copy="components/carousel/list-3.html">копировать путь</button><br>Заменить: data-theme, section, page, phrase, items (2 или 3: n, t, d), note<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-list-3-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-list-3-root,.hc-carousel-list-3-root *{box-sizing:border-box}
+.hc-carousel-list-3-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-list-3-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-list-3{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-list-3[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-list-3 .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-list-3 .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-list-3 .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-list-3 .bd>*{flex:none}
+.hc-carousel-list-3 [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-list-3 .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-list-3 .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-list-3 .note p+p{margin-top:calc(var(--u)*24)}
+.hc-carousel-list-3 .items{list-style:none;margin-top:calc(var(--u)*48)}
+.hc-carousel-list-3 .item{display:grid;grid-template-columns:calc(var(--u)*128) minmax(0,1fr);gap:calc(var(--u)*24);padding:calc(var(--u)*36) 0;border-top:calc(var(--u)*3) solid var(--line);align-items:start}
+.hc-carousel-list-3 .n{justify-self:start;font-weight:900;font-size:calc(var(--u)*68);line-height:1;letter-spacing:-.04em;color:var(--accent)}
+.hc-carousel-list-3[data-theme="light"] .n{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 96%,transparent 96%);padding:0 calc(var(--u)*8);margin-left:calc(var(--u)*-8)}
+.hc-carousel-list-3 .t{font-weight:800;font-size:calc(var(--u)*52);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+.hc-carousel-list-3 .d{font-weight:400;font-size:calc(var(--u)*42);line-height:1.32;color:var(--soft);margin-top:calc(var(--u)*12);text-wrap:pretty}
+</style>
+<div class="hc-carousel-list-3-root">
+<div class="hc-carousel-list-3" data-theme="light">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:88">Три шага запуска</h2>
+<ol class="items" data-slot="items">
+<li class="item"><span class="n">1</span><div><p class="t">Собрать заявки</p><p class="d">Все каналы в одну таблицу.</p></div></li>
+<li class="item"><span class="n">2</span><div><p class="t">Назначить ответственных</p><p class="d">У каждой заявки один человек.</p></div></li>
+<li class="item"><span class="n">3</span><div><p class="t">Проверять по пятницам</p><p class="d">Короткий разбор того, что зависло.</p></div></li>
+</ol>
+<div class="note" data-slot="note" hidden></div>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-number-photo"><div class="g-head"><span class="id">carousel-number-photo</span><span class="nm">Карусель – крупная цифра на фото</span></div><p class="g-use">То же, что страница с цифрой, но на фото во всю страницу с тёмным затемнением: чередуйте с цветными страницами, чтобы альбом листался с ритмом.</p><p class="g-meta">Файл: <code>components/carousel/number-photo.html</code><button type="button" data-copy="components/carousel/number-photo.html">копировать путь</button><br>Заменить: section, page, value и unit или phrase, caption, accent, note, img в data-photo<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-number-photo-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-number-photo-root,.hc-carousel-number-photo-root *{box-sizing:border-box}
+.hc-carousel-number-photo-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-number-photo-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-number-photo{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-number-photo[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-number-photo .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-number-photo .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-number-photo .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-number-photo .bd>*{flex:none}
+.hc-carousel-number-photo [hidden]{display:none!important}
+/* huge number: --num is the size in canvas px (180-260), the generator lowers it for long values */
+.hc-carousel-number-photo .num{display:flex;align-items:baseline;align-self:flex-start;gap:calc(var(--u)*20);white-space:nowrap;
+font-weight:900;font-size:calc(var(--u)*var(--num,260));line-height:.92;letter-spacing:-.05em;color:var(--accent)}
+.hc-carousel-number-photo .num .unit{font-size:.42em;letter-spacing:-.02em;font-weight:800}
+/* light page: dark digits on a lime marker */
+.hc-carousel-number-photo[data-theme="light"] .num{background:linear-gradient(transparent 66%,var(--lime) 66%,var(--lime) 94%,transparent 94%);padding:0 calc(var(--u)*12);margin-left:calc(var(--u)*-12)}
+/* short phrase instead of a number */
+.hc-carousel-number-photo .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-number-photo .cap{font-weight:800;font-size:calc(var(--u)*64);line-height:1.12;letter-spacing:-.015em;margin-top:calc(var(--u)*32);text-wrap:balance}
+.hc-carousel-number-photo .acc{font-weight:700;font-size:calc(var(--u)*52);line-height:1.24;letter-spacing:-.012em;margin-top:calc(var(--u)*40);color:var(--accent);text-wrap:balance}
+.hc-carousel-number-photo[data-theme="light"] .acc span{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*6)}
+.hc-carousel-number-photo .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-number-photo .note p+p{margin-top:calc(var(--u)*24)}
+/* full-bleed photo: put <img> inside [data-photo]; without a photo the dark abstract fill stays */
+.hc-carousel-number-photo .photo{position:absolute;inset:0;z-index:0;overflow:hidden;
+background:radial-gradient(120% 70% at 70% 20%,#4A4B36 0%,#26271C 45%,#15150F 100%)}
+.hc-carousel-number-photo .photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hc-carousel-number-photo .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,21,15,.82) 0%,rgba(21,21,15,.50) 16%,rgba(21,21,15,.56) 34%,rgba(21,21,15,.90) 56%,rgba(21,21,15,.97) 100%)}
+.hc-carousel-number-photo .bd{justify-content:flex-end;padding-bottom:0}
+</style>
+<div class="hc-carousel-number-photo-root">
+<div class="hc-carousel-number-photo" data-theme="dark">
+<div class="photo" data-photo></div><div class="shade"></div>
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<div class="num" data-slot="num" data-fit="num"><span data-slot="value">64</span><span class="unit" data-slot="unit">%</span></div>
+<div class="phrase" data-slot="phrase" data-fit="phrase" hidden></div>
+<h2 class="cap" data-slot="caption">клиентов Компании&nbsp;А вернулись за повторной покупкой</h2>
+<p class="acc" data-slot="accent"><span>36% пришли один раз</span></p>
+<div class="note" data-slot="note"><p>Это вымышленные цифры для примера оформления.</p></div>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-number"><div class="g-head"><span class="id">carousel-number</span><span class="nm">Карусель – страница с одной крупной цифрой</span></div><p class="g-use">Одна идея на странице: огромное число (или короткая фраза вместо числа), подпись, акцентная строка и одно-два живых предложения курсивом. Тёмный или светлый фон через data-theme.</p><p class="g-meta">Файл: <code>components/carousel/number.html</code><button type="button" data-copy="components/carousel/number.html">копировать путь</button><br>Заменить: data-theme (dark или light), section, page, value и unit или phrase, caption, accent, note (абзацы)<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-number-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-number-root,.hc-carousel-number-root *{box-sizing:border-box}
+.hc-carousel-number-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-number-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-number{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-number[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-number .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-number .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-number .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-number .bd>*{flex:none}
+.hc-carousel-number [hidden]{display:none!important}
+/* huge number: --num is the size in canvas px (180-260), the generator lowers it for long values */
+.hc-carousel-number .num{display:flex;align-items:baseline;align-self:flex-start;gap:calc(var(--u)*20);white-space:nowrap;
+font-weight:900;font-size:calc(var(--u)*var(--num,260));line-height:.92;letter-spacing:-.05em;color:var(--accent)}
+.hc-carousel-number .num .unit{font-size:.42em;letter-spacing:-.02em;font-weight:800}
+/* light page: dark digits on a lime marker */
+.hc-carousel-number[data-theme="light"] .num{background:linear-gradient(transparent 66%,var(--lime) 66%,var(--lime) 94%,transparent 94%);padding:0 calc(var(--u)*12);margin-left:calc(var(--u)*-12)}
+/* short phrase instead of a number */
+.hc-carousel-number .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-number .cap{font-weight:800;font-size:calc(var(--u)*64);line-height:1.12;letter-spacing:-.015em;margin-top:calc(var(--u)*32);text-wrap:balance}
+.hc-carousel-number .acc{font-weight:700;font-size:calc(var(--u)*52);line-height:1.24;letter-spacing:-.012em;margin-top:calc(var(--u)*40);color:var(--accent);text-wrap:balance}
+.hc-carousel-number[data-theme="light"] .acc span{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*6)}
+.hc-carousel-number .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-number .note p+p{margin-top:calc(var(--u)*24)}
+</style>
+<div class="hc-carousel-number-root">
+<div class="hc-carousel-number" data-theme="light">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<div class="num" data-slot="num" data-fit="num"><span data-slot="value">48</span><span class="unit" data-slot="unit">ч</span></div>
+<div class="phrase" data-slot="phrase" data-fit="phrase" hidden></div>
+<h2 class="cap" data-slot="caption">на первый ответ клиенту было в прошлом квартале</h2>
+<p class="acc" data-slot="accent"><span>Теперь отвечаем в тот же день</span></p>
+<div class="note" data-slot="note"><p>Мы убрали ручную разборку заявок.</p><p>Всё остальное оставили как было.</p></div>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-polaroids"><div class="g-head"><span class="id">carousel-polaroids</span><span class="nm">Карусель – два наклонённых полароида</span></div><p class="g-use">Сравнение двух вещей на одной странице: было и стало, плохо и хорошо. Внутри рамок – короткие тексты или две картинки.</p><p class="g-meta">Файл: <code>components/carousel/polaroids.html</code><button type="button" data-copy="components/carousel/polaroids.html">копировать путь</button><br>Заменить: data-theme, section, page, phrase, две рамки pol (ptext или pimg, plbl), note<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-polaroids-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-polaroids-root,.hc-carousel-polaroids-root *{box-sizing:border-box}
+.hc-carousel-polaroids-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-polaroids-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-polaroids{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-polaroids[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-polaroids .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-polaroids .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-polaroids .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-polaroids .bd>*{flex:none}
+.hc-carousel-polaroids [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-polaroids .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-polaroids .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-polaroids .note p+p{margin-top:calc(var(--u)*24)}
+/* two tilted polaroids: text inside, or pictures (data-kind="image" puts them side by side) */
+.hc-carousel-polaroids .pols{display:flex;flex-direction:column;gap:calc(var(--u)*36);margin-top:calc(var(--u)*56);padding:0 calc(var(--u)*8)}
+.hc-carousel-polaroids .pol{width:calc(var(--u)*790);background:#FFFEFA;color:#24251E;padding:calc(var(--u)*36) calc(var(--u)*40) calc(var(--u)*28);
+box-shadow:0 calc(var(--u)*20) calc(var(--u)*50) rgba(10,10,10,.22);border:calc(var(--u)*2) solid #D8D7C9;transform:rotate(-2.4deg);align-self:flex-start}
+.hc-carousel-polaroids .pol:nth-child(2){transform:rotate(2deg);align-self:flex-end}
+.hc-carousel-polaroids .ptext{font-weight:600;font-size:calc(var(--u)*46);line-height:1.28;letter-spacing:-.01em;text-wrap:pretty}
+.hc-carousel-polaroids .plbl{margin-top:calc(var(--u)*24);font:700 calc(var(--u)*40)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#5C6053}
+.hc-carousel-polaroids .pol:nth-child(2) .plbl{color:#24251E}
+.hc-carousel-polaroids .pol:nth-child(2) .plbl span{background:linear-gradient(transparent 55%,#D4FF00 55%);padding:0 calc(var(--u)*8)}
+.hc-carousel-polaroids .pimg{display:block;width:100%;height:calc(var(--u)*480);object-fit:cover}
+.hc-carousel-polaroids .pols[data-kind="image"]{flex-direction:row;align-items:flex-start;gap:calc(var(--u)*24)}
+.hc-carousel-polaroids .pols[data-kind="image"] .pol{width:50%;padding:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*24)}
+.hc-carousel-polaroids .pols[data-kind="image"] .pol:nth-child(2){margin-top:calc(var(--u)*56)}
+</style>
+<div class="hc-carousel-polaroids-root">
+<div class="hc-carousel-polaroids" data-theme="light">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:96">Результат, а не процесс</h2>
+<div class="pols" data-slot="pols" data-kind="text">
+<figure class="pol"><img class="pimg" alt="" hidden><p class="ptext">Открой таблицу, отфильтруй по дате, скопируй в письмо.</p><figcaption class="plbl"><span>Было</span></figcaption></figure>
+<figure class="pol"><img class="pimg" alt="" hidden><p class="ptext">Каждый понедельник присылай мне просроченные счета.</p><figcaption class="plbl"><span>Стало</span></figcaption></figure>
+</div>
+<div class="note" data-slot="note"><p>Тексты вымышленные.</p></div>
+</div>
+</div>
+</div>
+</div></article><article class="g-item" id="carousel-screenshot-card"><div class="g-head"><span class="id">carousel-screenshot-card</span><span class="nm">Карусель – фраза и карточка-скриншот</span></div><p class="g-use">Страница, где идею надо показать предметом: заголовок-фраза и светлая карточка с окном – картинка-скриншот или набранный текст с метками.</p><p class="g-meta">Файл: <code>components/carousel/screenshot-card.html</code><button type="button" data-copy="components/carousel/screenshot-card.html">копировать путь</button><br>Заменить: data-theme, section, page, phrase, card-title, card-text, chips (метки), shot (img вместо текста), note<br>Источник: собственная разметка этой библиотеки (не из 21st.dev)</p><div class="g-demo"><style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-screenshot-card-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-screenshot-card-root,.hc-carousel-screenshot-card-root *{box-sizing:border-box}
+.hc-carousel-screenshot-card-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-screenshot-card-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-screenshot-card{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-screenshot-card[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-screenshot-card .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-screenshot-card .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-screenshot-card .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-screenshot-card .bd>*{flex:none}
+.hc-carousel-screenshot-card [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-screenshot-card .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-screenshot-card .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-screenshot-card .note p+p{margin-top:calc(var(--u)*24)}
+/* screenshot card: mono title bar, then either a picture or text with chips */
+.hc-carousel-screenshot-card .card{margin-top:calc(var(--u)*52);background:#FFFEFA;color:#24251E;border:calc(var(--u)*2) solid #D8D7C9;border-radius:calc(var(--u)*28);overflow:hidden;
+box-shadow:0 calc(var(--u)*24) calc(var(--u)*60) rgba(10,10,10,.18)}
+.hc-carousel-screenshot-card .bar{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*24) calc(var(--u)*36);border-bottom:calc(var(--u)*2) solid #D8D7C9;background:#E9E7DA;
+font:600 calc(var(--u)*40)/1.2 var(--mono)}
+.hc-carousel-screenshot-card .bar i{flex:none;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:#8A8D7E}
+.hc-carousel-screenshot-card .bar span{margin-left:calc(var(--u)*12)}
+.hc-carousel-screenshot-card .ctext{padding:calc(var(--u)*36) calc(var(--u)*40) 0;font-weight:600;font-size:calc(var(--u)*50);line-height:1.28;letter-spacing:-.012em;text-wrap:pretty}
+.hc-carousel-screenshot-card .chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*16);padding:calc(var(--u)*32) calc(var(--u)*40) calc(var(--u)*40)}
+.hc-carousel-screenshot-card .chip{font-weight:600;font-size:calc(var(--u)*40);line-height:1.2;border:calc(var(--u)*3) solid #24251E;border-radius:999px;padding:calc(var(--u)*10) calc(var(--u)*26);white-space:nowrap}
+/* the screenshot is shown whole, never cropped */
+.hc-carousel-screenshot-card .shot{display:block;width:100%;height:auto;max-height:calc(var(--u)*560);object-fit:contain}
+</style>
+<div class="hc-carousel-screenshot-card-root">
+<div class="hc-carousel-screenshot-card" data-theme="dark">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:96">Отчёт собирается по инструкции</h2>
+<div class="card"><div class="bar"><i></i><i></i><i></i><span data-slot="card-title">docs/report.md</span></div>
+<img class="shot" data-slot="shot" alt="" hidden>
+<p class="ctext" data-slot="card-text">Сверить суммы с выгрузкой и отметить расхождения.</p>
+<div class="chips" data-slot="chips"><span class="chip">Таблица</span><span class="chip">Почта</span><span class="chip">Календарь</span></div></div>
+<div class="note" data-slot="note"><p>Пример данных вымышленный.</p></div>
+</div>
+</div>
 </div>
 </div></article></div></section>
 <footer class="g-foot">Данные во всех компонентах – демонстрационные. Раскладки вдохновлены компонентами 21st.dev, список – в LICENSE. Файл собран скриптом scripts/build.py.</footer>

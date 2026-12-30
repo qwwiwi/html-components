@@ -24,9 +24,13 @@
     "landing": {
       "title_ru": "Секции лендинга",
       "about": "Hero, бенто, карточки, баннеры, списки."
+    },
+    "carousel": {
+      "title_ru": "Карусели для постов",
+      "about": "Страницы 1080x1440 (3:4) для альбома в Telegram: обложка, крупная цифра, фото, карточка, полароиды, список, финал."
     }
   },
-  "count": 60,
+  "count": 67,
   "components": [
     {
       "id": "kpi-big-delta",
@@ -975,6 +979,134 @@
       ],
       "source": "21st.dev #5260 «Hero Section», автор ravikatiyar162",
       "license": "оригинал на 21st.dev: не указана; код здесь переписан, перед коммерческим использованием проверьте страницу оригинала"
+    },
+    {
+      "id": "carousel-closing",
+      "category": "carousel",
+      "file": "components/carousel/closing.html",
+      "title_ru": "Карусель – финальная страница с вопросом и подписью",
+      "use_for": "Последняя страница альбома: фото автора с затемнением, один вопрос читателю, короткая строка и подпись канала. Без продающих призывов.",
+      "data_slots": [
+        "section",
+        "page",
+        "phrase (вопрос)",
+        "note",
+        "sign-name",
+        "sign-channel",
+        "img в data-photo"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-cover",
+      "category": "carousel",
+      "file": "components/carousel/cover.html",
+      "title_ru": "Карусель – обложка: фото, крупное число и тема",
+      "use_for": "Первая страница карусели 3:4 для Telegram: фото автора с тёмным затемнением, огромная цифра и тема альбома. Текст стоит внизу и не должен закрывать лицо.",
+      "data_slots": [
+        "section (раздел)",
+        "page (номер страницы)",
+        "value и unit (число) или phrase",
+        "caption",
+        "accent",
+        "img в data-photo"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-list-3",
+      "category": "carousel",
+      "file": "components/carousel/list-3.html",
+      "title_ru": "Карусель – три пункта списком",
+      "use_for": "Страница, которая укладывает два-три связанных пункта под одной мыслью: номер, заголовок пункта и одна строка пояснения.",
+      "data_slots": [
+        "data-theme",
+        "section",
+        "page",
+        "phrase",
+        "items (2 или 3: n",
+        "t",
+        "d)",
+        "note"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-number-photo",
+      "category": "carousel",
+      "file": "components/carousel/number-photo.html",
+      "title_ru": "Карусель – крупная цифра на фото",
+      "use_for": "То же, что страница с цифрой, но на фото во всю страницу с тёмным затемнением: чередуйте с цветными страницами, чтобы альбом листался с ритмом.",
+      "data_slots": [
+        "section",
+        "page",
+        "value и unit или phrase",
+        "caption",
+        "accent",
+        "note",
+        "img в data-photo"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-number",
+      "category": "carousel",
+      "file": "components/carousel/number.html",
+      "title_ru": "Карусель – страница с одной крупной цифрой",
+      "use_for": "Одна идея на странице: огромное число (или короткая фраза вместо числа), подпись, акцентная строка и одно-два живых предложения курсивом. Тёмный или светлый фон через data-theme.",
+      "data_slots": [
+        "data-theme (dark или light)",
+        "section",
+        "page",
+        "value и unit или phrase",
+        "caption",
+        "accent",
+        "note (абзацы)"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-polaroids",
+      "category": "carousel",
+      "file": "components/carousel/polaroids.html",
+      "title_ru": "Карусель – два наклонённых полароида",
+      "use_for": "Сравнение двух вещей на одной странице: было и стало, плохо и хорошо. Внутри рамок – короткие тексты или две картинки.",
+      "data_slots": [
+        "data-theme",
+        "section",
+        "page",
+        "phrase",
+        "две рамки pol (ptext или pimg",
+        "plbl)",
+        "note"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
+    },
+    {
+      "id": "carousel-screenshot-card",
+      "category": "carousel",
+      "file": "components/carousel/screenshot-card.html",
+      "title_ru": "Карусель – фраза и карточка-скриншот",
+      "use_for": "Страница, где идею надо показать предметом: заголовок-фраза и светлая карточка с окном – картинка-скриншот или набранный текст с метками.",
+      "data_slots": [
+        "data-theme",
+        "section",
+        "page",
+        "phrase",
+        "card-title",
+        "card-text",
+        "chips (метки)",
+        "shot (img вместо текста)",
+        "note"
+      ],
+      "source": "собственная разметка этой библиотеки (не из 21st.dev)",
+      "license": "MIT, см. LICENSE"
     }
   ]
 }

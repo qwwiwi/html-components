@@ -1,0 +1,59 @@
+<!--
+  component: carousel-screenshot-card
+  category: carousel
+  title_ru: Карусель – фраза и карточка-скриншот
+  use_for: Страница, где идею надо показать предметом: заголовок-фраза и светлая карточка с окном – картинка-скриншот или набранный текст с метками.
+  data_slots: data-theme, section, page, phrase, card-title, card-text, chips (метки), shot (img вместо текста), note
+  source: собственная разметка этой библиотеки (не из 21st.dev)
+  license: MIT, см. LICENSE
+  class prefix: hc-carousel-screenshot-card (unique; do not rename)
+  how to use: страница карусели 1080x1440 (3:4). PNG собирает carousel/generate.mjs из content.json; вручную – скопируйте файл, замените элементы с data-slot; все размеры заданы в пикселях холста через --u и масштабируются по ширине блока.
+-->
+<style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-screenshot-card-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-screenshot-card-root,.hc-carousel-screenshot-card-root *{box-sizing:border-box}
+.hc-carousel-screenshot-card-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-screenshot-card-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-screenshot-card{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-screenshot-card[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-screenshot-card .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-screenshot-card .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-screenshot-card .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-screenshot-card .bd>*{flex:none}
+.hc-carousel-screenshot-card [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-screenshot-card .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-screenshot-card .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-screenshot-card .note p+p{margin-top:calc(var(--u)*24)}
+/* screenshot card: mono title bar, then either a picture or text with chips */
+.hc-carousel-screenshot-card .card{margin-top:calc(var(--u)*52);background:#FFFEFA;color:#24251E;border:calc(var(--u)*2) solid #D8D7C9;border-radius:calc(var(--u)*28);overflow:hidden;
+box-shadow:0 calc(var(--u)*24) calc(var(--u)*60) rgba(10,10,10,.18)}
+.hc-carousel-screenshot-card .bar{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*24) calc(var(--u)*36);border-bottom:calc(var(--u)*2) solid #D8D7C9;background:#E9E7DA;
+font:600 calc(var(--u)*40)/1.2 var(--mono)}
+.hc-carousel-screenshot-card .bar i{flex:none;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:#8A8D7E}
+.hc-carousel-screenshot-card .bar span{margin-left:calc(var(--u)*12)}
+.hc-carousel-screenshot-card .ctext{padding:calc(var(--u)*36) calc(var(--u)*40) 0;font-weight:600;font-size:calc(var(--u)*50);line-height:1.28;letter-spacing:-.012em;text-wrap:pretty}
+.hc-carousel-screenshot-card .chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*16);padding:calc(var(--u)*32) calc(var(--u)*40) calc(var(--u)*40)}
+.hc-carousel-screenshot-card .chip{font-weight:600;font-size:calc(var(--u)*40);line-height:1.2;border:calc(var(--u)*3) solid #24251E;border-radius:999px;padding:calc(var(--u)*10) calc(var(--u)*26);white-space:nowrap}
+/* the screenshot is shown whole, never cropped */
+.hc-carousel-screenshot-card .shot{display:block;width:100%;height:auto;max-height:calc(var(--u)*560);object-fit:contain}
+</style>
+<div class="hc-carousel-screenshot-card-root">
+<div class="hc-carousel-screenshot-card" data-theme="dark">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:96">Отчёт собирается по инструкции</h2>
+<div class="card"><div class="bar"><i></i><i></i><i></i><span data-slot="card-title">docs/report.md</span></div>
+<img class="shot" data-slot="shot" alt="" hidden>
+<p class="ctext" data-slot="card-text">Сверить суммы с выгрузкой и отметить расхождения.</p>
+<div class="chips" data-slot="chips"><span class="chip">Таблица</span><span class="chip">Почта</span><span class="chip">Календарь</span></div></div>
+<div class="note" data-slot="note"><p>Пример данных вымышленный.</p></div>
+</div>
+</div>
+</div>

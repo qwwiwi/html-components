@@ -1,0 +1,60 @@
+<!--
+  component: carousel-polaroids
+  category: carousel
+  title_ru: Карусель – два наклонённых полароида
+  use_for: Сравнение двух вещей на одной странице: было и стало, плохо и хорошо. Внутри рамок – короткие тексты или две картинки.
+  data_slots: data-theme, section, page, phrase, две рамки pol (ptext или pimg, plbl), note
+  source: собственная разметка этой библиотеки (не из 21st.dev)
+  license: MIT, см. LICENSE
+  class prefix: hc-carousel-polaroids (unique; do not rename)
+  how to use: страница карусели 1080x1440 (3:4). PNG собирает carousel/generate.mjs из content.json; вручную – скопируйте файл, замените элементы с data-slot; все размеры заданы в пикселях холста через --u и масштабируются по ширине блока.
+-->
+<style>
+/* tokens + base, scoped to this component only */
+.hc-carousel-polaroids-root{--bg:#FAF8F2;--paper:#FFFEFA;--line:#D8D7C9;--ink:#24251E;--soft:#4F5147;--muted:#5C6053;
+--lime:#D4FF00;--dark:#15150F;--grey:#8A8D7E;--sand:#E9E7DA;--sand2:#C9C8B8;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hc-carousel-polaroids-root,.hc-carousel-polaroids-root *{box-sizing:border-box}
+.hc-carousel-polaroids-root{container-type:inline-size;width:100%;max-width:540px;margin:0 auto;font-family:var(--sans);line-height:1.35;-webkit-font-smoothing:antialiased;min-width:0}
+.hc-carousel-polaroids-root *{min-width:0;margin:0;padding:0}
+/* canvas: 1 unit (--u) = 1px of the 1080x1440 picture */
+.hc-carousel-polaroids{--u:calc(100cqw / 1080);--accent:var(--ink);position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;
+background:var(--bg);color:var(--ink);padding:calc(var(--u)*80);font-size:calc(var(--u)*44);text-align:left}
+.hc-carousel-polaroids[data-theme="dark"]{--bg:#15150F;--ink:#FAF8F2;--soft:#E4E2D5;--muted:#C9C7B8;--line:rgba(250,248,242,.22);--accent:var(--lime)}
+.hc-carousel-polaroids .hd{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*32);
+font:600 calc(var(--u)*40)/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hc-carousel-polaroids .pg{white-space:nowrap;letter-spacing:0;flex:none}
+.hc-carousel-polaroids .bd{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--u)*40)}
+.hc-carousel-polaroids .bd>*{flex:none}
+.hc-carousel-polaroids [hidden]{display:none!important}
+/* short phrase instead of a number */
+.hc-carousel-polaroids .phrase{font-weight:900;font-size:calc(var(--u)*var(--phrase,128));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hc-carousel-polaroids .note{font-style:italic;font-weight:400;font-size:calc(var(--u)*46);line-height:1.36;color:var(--soft);margin-top:calc(var(--u)*36);text-wrap:pretty}
+.hc-carousel-polaroids .note p+p{margin-top:calc(var(--u)*24)}
+/* two tilted polaroids: text inside, or pictures (data-kind="image" puts them side by side) */
+.hc-carousel-polaroids .pols{display:flex;flex-direction:column;gap:calc(var(--u)*36);margin-top:calc(var(--u)*56);padding:0 calc(var(--u)*8)}
+.hc-carousel-polaroids .pol{width:calc(var(--u)*790);background:#FFFEFA;color:#24251E;padding:calc(var(--u)*36) calc(var(--u)*40) calc(var(--u)*28);
+box-shadow:0 calc(var(--u)*20) calc(var(--u)*50) rgba(10,10,10,.22);border:calc(var(--u)*2) solid #D8D7C9;transform:rotate(-2.4deg);align-self:flex-start}
+.hc-carousel-polaroids .pol:nth-child(2){transform:rotate(2deg);align-self:flex-end}
+.hc-carousel-polaroids .ptext{font-weight:600;font-size:calc(var(--u)*46);line-height:1.28;letter-spacing:-.01em;text-wrap:pretty}
+.hc-carousel-polaroids .plbl{margin-top:calc(var(--u)*24);font:700 calc(var(--u)*40)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#5C6053}
+.hc-carousel-polaroids .pol:nth-child(2) .plbl{color:#24251E}
+.hc-carousel-polaroids .pol:nth-child(2) .plbl span{background:linear-gradient(transparent 55%,#D4FF00 55%);padding:0 calc(var(--u)*8)}
+.hc-carousel-polaroids .pimg{display:block;width:100%;height:calc(var(--u)*480);object-fit:cover}
+.hc-carousel-polaroids .pols[data-kind="image"]{flex-direction:row;align-items:flex-start;gap:calc(var(--u)*24)}
+.hc-carousel-polaroids .pols[data-kind="image"] .pol{width:50%;padding:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*24)}
+.hc-carousel-polaroids .pols[data-kind="image"] .pol:nth-child(2){margin-top:calc(var(--u)*56)}
+</style>
+<div class="hc-carousel-polaroids-root">
+<div class="hc-carousel-polaroids" data-theme="light">
+<header class="hd"><span class="sec" data-slot="section">Раздел</span><span class="pg" data-slot="page">02 / 10</span></header>
+<div class="bd">
+<h2 class="phrase" data-slot="phrase" data-fit="phrase" style="--phrase:96">Результат, а не процесс</h2>
+<div class="pols" data-slot="pols" data-kind="text">
+<figure class="pol"><img class="pimg" alt="" hidden><p class="ptext">Открой таблицу, отфильтруй по дате, скопируй в письмо.</p><figcaption class="plbl"><span>Было</span></figcaption></figure>
+<figure class="pol"><img class="pimg" alt="" hidden><p class="ptext">Каждый понедельник присылай мне просроченные счета.</p><figcaption class="plbl"><span>Стало</span></figcaption></figure>
+</div>
+<div class="note" data-slot="note"><p>Тексты вымышленные.</p></div>
+</div>
+</div>
+</div>

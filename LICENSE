@@ -32,6 +32,7 @@ NOTICE
    original name, author) follows; the same data is in the `source` field of
    each entry in CATALOG.json and in the header of each component file.
    For the pages whose license is "not stated", no license was granted to us.
+   The `carousel` category is original to this repository, not from 21st.dev.
 
 <!-- NOTICE:START -->
    - kpi-big-delta: 21st.dev #44850 «Delta Number Ticker», автор dhxwhy
@@ -94,6 +95,13 @@ NOTICE
    - landing-feature-list: 21st.dev #27506 «Feature List Showcase», автор felipemenezes098
    - landing-hero-dark: 21st.dev #19 «Hero Section Dark», автор kinfe123
    - landing-hero-light: 21st.dev #5260 «Hero Section», автор ravikatiyar162
+   - carousel-closing: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-cover: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-list-3: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-number-photo: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-number: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-polaroids: собственная разметка этой библиотеки (не из 21st.dev)
+   - carousel-screenshot-card: собственная разметка этой библиотеки (не из 21st.dev)
 <!-- NOTICE:END -->
 
 2. Fonts. Inter Tight and JetBrains Mono (variable woff2 subsets, folder fonts/)
